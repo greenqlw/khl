@@ -16,3 +16,8 @@
 .f{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;background:var(--panel);border:1px solid var(--line);padding:10px;margin-bottom:8px}
 .f.news{grid-template-columns:2fr 1fr 1fr auto}.f.news textarea{grid-column:1/-1;min-height:60px}
 .f button{background:none;border:1px solid var(--line);color:var(--red);border-radius:4px;cursor:pointer}
+.btn.sm:disabled{opacity:.6;cursor:wait}
+.steps{padding-left:20px;max-width:720px}
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:16px 0}
+.cfg label{display:grid;gap:4px;font-weight:600;font-size:15px}.cfg .wide{grid-column:1/-1}
+.cfg input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
