@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лёд и сталь — фан-сайт о хоккее КХЛ</title>
+<meta name="description" content="Неофициальный фан-сайт о Континентальной хоккейной лиге: матчи, новости, таблица и клубы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Лёд и сталь</a>
+  <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#matches">Матчи</a>
+    <a href="#news">Новости</a>
+    <a href="#table">Таблица</a>
+    <a href="#clubs">Клубы</a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Сменить тему">◐</button>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="rink" viewBox="0 0 800 340" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <rect x="4" y="4" width="792" height="332" rx="110" class="r-board"/>
+    <line x1="400" y1="4" x2="400" y2="336" class="r-red"/>
+    <line x1="290" y1="4" x2="290" y2="336" class="r-blue"/>
+    <line x1="510" y1="4" x2="510" y2="336" class="r-blue"/>
+    <line x1="80" y1="30" x2="80" y2="310" class="r-goal"/>
+    <line x1="720" y1="30" x2="720" y2="310" class="r-goal"/>
+    <circle cx="400" cy="170" r="52" class="r-circle"/>
+    <circle cx="170" cy="100" r="40" class="r-circle"/><circle cx="170" cy="240" r="40" class="r-circle"/>
+    <circle cx="630" cy="100" r="40" class="r-circle"/><circle cx="630" cy="240" r="40" class="r-circle"/>
+  </svg>
+  <div class="hero-text">
+    <h1>Хоккей КХЛ<br>без лишнего шума</h1>
+    <p>Расписание, результаты и таблица в одном месте. Неофициальный проект болельщиков.</p>
+    <a class="btn" href="#matches">Смотреть матчи</a>
+  </div>
+</section>
+
+<section id="matches" class="block">
+  <h2>Ближайшие матчи</h2>
+  <p class="note">Демо-данные: замените на актуальное расписание с <a href="https://www.khl.ru/calendar/">khl.ru</a>.</p>
+  <div class="scoreboard" id="scoreboard"></div>
+</section>
+
+<section id="news" class="block">
+  <h2>Новости</h2>
+  <p class="note">Заголовки-заглушки. Подставьте свои тексты или ссылки на <a href="https://www.khl.ru/news/">новости лиги</a>.</p>
+  <div class="news" id="news-list"></div>
+</section>
+
+<section id="table" class="block">
+  <h2>Турнирная таблица</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" class="on" data-conf="west">Запад</button>
+    <button role="tab" data-conf="east">Восток</button>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Клуб</th><th>И</th><th>В</th><th>П</th><th>О</th></tr></thead>
+      <tbody id="standings"></tbody>
+    </table>
+  </div>
+  <p class="note">Демо-данные. Актуальная таблица: <a href="https://www.khl.ru/standings/">khl.ru/standings</a>.</p>
+</section>
+
+<section id="clubs" class="block">
+  <h2>Клубы</h2>
+  <div class="clubs" id="clubs-list"></div>
+</section>
+</main>
+
+<footer>
+  <p>Неофициальный фан-проект. Не связан с ООО «КХЛ». Названия клубов и лиги принадлежат их правообладателям.</p>
+  <p><a href="https://www.khl.ru/">Официальный сайт КХЛ</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
