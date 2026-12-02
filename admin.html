@@ -13,19 +13,36 @@
   <a class="brand" href="index.html">Админ-панель</a>
   <span id="status" class="status" role="status"></span>
   <a class="btn sm ghost" href="index.html?preview" target="_blank">Предпросмотр</a>
-  <button class="btn sm" id="download">Скачать data.js</button>
+  <button class="btn sm ghost" id="download">Скачать data.js</button>
+  <button class="btn sm" id="publish">Сохранить на сайт</button>
 </header>
 <main class="adm">
-  <p class="howto">Правки сохраняются в этом браузере автоматически. Чтобы они появились на сайте: нажмите «Скачать data.js» и замените этим файлом <code>data.js</code> в репозитории GitHub.</p>
+  <p class="howto">Правки сохраняются в этом браузере автоматически. Нажмите «Сохранить на сайт», чтобы опубликовать их: сайт обновится через 1–2 минуты. Один раз нужно заполнить вкладку «Публикация».</p>
   <div class="tabs" role="tablist">
     <button class="on" data-tab="teams">Таблица и клубы</button>
     <button data-tab="games">Матчи</button>
     <button data-tab="news">Новости</button>
+    <button data-tab="publish">Публикация</button>
     <button data-tab="data">Данные</button>
   </div>
   <section id="tab-teams"></section>
   <section id="tab-games" hidden></section>
   <section id="tab-news" hidden></section>
+  <section id="tab-publish" hidden>
+    <ol class="steps">
+      <li>Откройте GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+      <li>Repository access: Only select repositories, выберите репозиторий сайта.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Создайте токен и вставьте его ниже.</li>
+    </ol>
+    <div class="cfg">
+      <label>Владелец (ник на GitHub)<input id="c-owner" autocomplete="off"></label>
+      <label>Репозиторий<input id="c-repo" autocomplete="off"></label>
+      <label>Ветка<input id="c-branch" autocomplete="off"></label>
+      <label>Файл данных<input id="c-path" autocomplete="off"></label>
+      <label class="wide">Токен<input id="c-token" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+    </div>
+    <p class="note">Токен хранится только в этом браузере и отправляется только на api.github.com. Не вставляйте его на чужих компьютерах. Если токен утёк, удалите его в настройках GitHub.</p>
+  </section>
   <section id="tab-data" hidden>
     <p>Загрузите ранее скачанный <code>data.js</code>, чтобы продолжить с ним, или сбросьте черновик до версии из репозитория.</p>
     <label class="btn sm ghost">Загрузить data.js<input type="file" id="import" accept=".js,.json" hidden></label>
