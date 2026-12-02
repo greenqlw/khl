@@ -58,3 +58,10 @@ footer{margin-top:64px;padding:28px 24px;text-align:center;color:var(--mute);fon
  .hero-text{background:linear-gradient(var(--panel) 80%,transparent)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.logo{width:26px;height:26px;object-fit:contain;flex:none}
+.logo.ph{display:inline-grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;font:700 13px Oswald,sans-serif}
+.cell{display:flex;align-items:center;gap:10px}
+.clubs li a,.pill{display:flex;align-items:center;gap:8px}
+.pill{padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.preview{background:var(--red);color:#fff;text-align:center;padding:8px;font-weight:600}
+.preview a{color:#fff}

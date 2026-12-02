@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="preview" class="preview" hidden>Предпросмотр черновика из админ-панели. <a href="admin.html">Вернуться к редактированию</a></div>
 <header class="top">
   <a class="brand" href="#">Лёд и сталь</a>
   <button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
@@ -45,13 +46,13 @@
 
 <section id="matches" class="block">
   <h2>Ближайшие матчи</h2>
-  <p class="note">Демо-данные: замените на актуальное расписание с <a href="https://www.khl.ru/calendar/">khl.ru</a>.</p>
+  
   <div class="scoreboard" id="scoreboard"></div>
 </section>
 
 <section id="news" class="block">
   <h2>Новости</h2>
-  <p class="note">Заголовки-заглушки. Подставьте свои тексты или ссылки на <a href="https://www.khl.ru/news/">новости лиги</a>.</p>
+  
   <div class="news" id="news-list"></div>
 </section>
 
@@ -63,11 +64,11 @@
   </div>
   <div class="scroll">
     <table>
-      <thead><tr><th>#</th><th>Клуб</th><th>И</th><th>В</th><th>П</th><th>О</th></tr></thead>
+      <thead><tr><th>#</th><th>Клуб</th><th>И</th><th>В</th><th>ВО</th><th>ПО</th><th>П</th><th>Ш</th><th>О</th></tr></thead>
       <tbody id="standings"></tbody>
     </table>
   </div>
-  <p class="note">Демо-данные. Актуальная таблица: <a href="https://www.khl.ru/standings/">khl.ru/standings</a>.</p>
+  
 </section>
 
 <section id="clubs" class="block">
@@ -80,6 +81,7 @@
   <p>Неофициальный фан-проект. Не связан с ООО «КХЛ». Названия клубов и лиги принадлежат их правообладателям.</p>
   <p><a href="https://www.khl.ru/">Официальный сайт КХЛ</a></p>
 </footer>
+<script src="data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

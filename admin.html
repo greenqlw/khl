@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Админ-панель — Лёд и сталь</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Админ-панель</a>
+  <span id="status" class="status" role="status"></span>
+  <a class="btn sm ghost" href="index.html?preview" target="_blank">Предпросмотр</a>
+  <button class="btn sm" id="download">Скачать data.js</button>
+</header>
+<main class="adm">
+  <p class="howto">Правки сохраняются в этом браузере автоматически. Чтобы они появились на сайте: нажмите «Скачать data.js» и замените этим файлом <code>data.js</code> в репозитории GitHub.</p>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="teams">Таблица и клубы</button>
+    <button data-tab="games">Матчи</button>
+    <button data-tab="news">Новости</button>
+    <button data-tab="data">Данные</button>
+  </div>
+  <section id="tab-teams"></section>
+  <section id="tab-games" hidden></section>
+  <section id="tab-news" hidden></section>
+  <section id="tab-data" hidden>
+    <p>Загрузите ранее скачанный <code>data.js</code>, чтобы продолжить с ним, или сбросьте черновик до версии из репозитория.</p>
+    <label class="btn sm ghost">Загрузить data.js<input type="file" id="import" accept=".js,.json" hidden></label>
+    <button class="btn sm ghost" id="reset">Сбросить черновик</button>
+  </section>
+  <datalist id="dl-teams"></datalist><datalist id="dl-divs"></datalist>
+</main>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
