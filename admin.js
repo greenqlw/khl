@@ -133,4 +133,33 @@ if (!C.owner && /\.github\.io$/.test(location.hostname)) {
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
 const apiErr = async r => {
   let m = ""; try { m = (await r.json()).message; } catch (e) {}
-  const hint = r.status === 401 ? "токен неверный или истёк" : r.status === 403 ? "у токена нет права Contents: Read and write" : r.status === 404 ? "репозиторий не найден или токен не имеет к нему доступа" : r.status === 409 || r.status === 422 ? "файл изменился на GitHub, попробуйте
+  const hint = r.status === 401 ? "токен неверный или истёк" : r.status === 403 ? "у токена нет права Contents: Read and write" : r.status === 404 ? "репозиторий не найден или токен не имеет к нему доступа" : r.status === 409 || r.status === 422 ? "файл изменился на GitHub, попробуйте ещё раз" : m;
+  return new Error(r.status + ": " + hint);
+};
+async function publish() {
+  if (!C.owner || !C.repo || !C.token) {
+    document.querySelector('[data-tab="publish"]').click();
+    $("status").textContent = "Заполните настройки публикации"; return;
+  }
+  const btn = $("publish"); btn.disabled = true; $("status").textContent = "Публикую…";
+  const url = `https://api.github.com/repos/${encodeURIComponent(C.owner)}/${encodeURIComponent(C.repo)}/contents/${C.path.split("/").map(encodeURIComponent).join("/")}`;
+  const h = { Authorization: "Bearer " + C.token, Accept: "application/vnd.github+json" };
+  try {
+    let sha;
+    const g = await fetch(url + "?ref=" + encodeURIComponent(C.branch), { headers: h, cache: "no-store" });
+    if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw await apiErr(g);
+    const body = { message: "Обновление данных через админ-панель", content: b64(dataText()), branch: C.branch };
+    if (sha) body.sha = sha;
+    const p = await fetch(url, { method: "PUT", headers: { ...h, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!p.ok) throw await apiErr(p);
+    $("status").textContent = "Опубликовано. Сайт обновится через 1–2 минуты";
+  } catch (e) { $("status").textContent = "Ошибка: " + e.message; }
+  finally { btn.disabled = false; }
+}
+$("publish").addEventListener("click", publish);
+$("reset").addEventListener("click", () => {
+  if (!confirm("Сбросить все правки в браузере?")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  D = clone(window.KHL_DATA); renderAll(); $("status").textContent = "Черновик сброшен";
+});
+renderAll();
