@@ -113,13 +113,24 @@ document.addEventListener("click", e => {
   else return;
   save();
 });
+const dataText = () => "window.KHL_DATA = " + JSON.stringify(D, null, 1) + ";\n";
 $("download").addEventListener("click", () => {
-  const blob = new Blob(["window.KHL_DATA = " + JSON.stringify(D, null, 1) + ";\n"], { type: "text/javascript" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "data.js"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([dataText()], { type: "text/javascript" })); a.download = "data.js"; a.click();
 });
-$("reset").addEventListener("click", () => {
-  if (!confirm("Сбросить все правки в браузере?")) return;
-  try { localStorage.removeItem(KEY); } catch (e) {}
-  D = clone(window.KHL_DATA); renderAll(); $("status").textContent = "Черновик сброшен";
+
+// Публикация через GitHub API
+const CK = "khl-gh", C = { owner: "", repo: "", branch: "main", path: "data.js", token: "" };
+try { Object.assign(C, JSON.parse(localStorage.getItem(CK))); } catch (e) {}
+if (!C.owner && /\.github\.io$/.test(location.hostname)) {
+  C.owner = location.hostname.split(".")[0];
+  const seg = location.pathname.split("/")[1];
+  C.repo = seg && !seg.endsWith(".html") ? seg : C.owner + ".github.io";
+}
+["owner", "repo", "branch", "path", "token"].forEach(k => {
+  const el = $("c-" + k); el.value = C[k];
+  el.addEventListener("input", () => { C[k] = el.value.trim(); try { localStorage.setItem(CK, JSON.stringify(C)); } catch (e) {} });
 });
-renderAll();
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const apiErr = async r => {
+  let m = ""; try { m = (await r.json()).message; } catch (e) {}
+  const hint = r.status === 401 ? "токен неверный или истёк" : r.status === 403 ? "у токена нет права Contents: Read and write" : r.status === 404 ? "репозиторий не найден или токен не имеет к нему доступа" : r.status === 409 || r.status === 422 ? "файл изменился на GitHub, попробуйте
